@@ -2,7 +2,11 @@
 const canvasGif = require('canvas-gif');
 const Canvas = require('canvas');
 const path = require('node:path');
-const { SlashCommandBuilder, AttachmentBuilder } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  AttachmentBuilder,
+  MessageFlags,
+} = require('discord.js');
 
 //name of slash command & description
 const data = new SlashCommandBuilder()
@@ -65,7 +69,7 @@ const execute = async (interaction) => {
       console.error(error);
       return interaction.followUp({
         content: 'Something went wrong, whoops. <:nyaSad:1250106743514599435>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     });
 };

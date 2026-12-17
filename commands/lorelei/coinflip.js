@@ -1,5 +1,9 @@
 //coinflip command
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  EmbedBuilder,
+  MessageFlags,
+} = require('discord.js');
 
 //name of slash command & description
 const data = new SlashCommandBuilder()
@@ -32,7 +36,7 @@ const execute = async (interaction) => {
       await interaction.reply({
         content:
           'Please enter a valid number of coins to flip between 1 and 100! <:nyaAngry:1251302942456414218>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
       return;
     }
@@ -115,7 +119,7 @@ const execute = async (interaction) => {
     await interaction.reply({
       content:
         'Something went wrong while flipping... <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   }
 };

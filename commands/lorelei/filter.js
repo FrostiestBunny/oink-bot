@@ -1,5 +1,9 @@
 //add word/phrase to oinkbot's banned word list
-const { SlashCommandBuilder, PermissionFlagsBits } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  PermissionFlagsBits,
+  MessageFlags,
+} = require('discord.js');
 
 //name of slash commands, subcommands, & descriptions
 const data = new SlashCommandBuilder()
@@ -41,7 +45,7 @@ const data = new SlashCommandBuilder()
 
 //try catch block for subcommands
 const execute = async (interaction) => {
-  await interaction.deferReply({ ephemeral: true });
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
   if (interaction.options.getSubcommand() === 'add') {
     try {
@@ -69,7 +73,7 @@ const execute = async (interaction) => {
         console.error(error);
         return interaction.followUp({
           content: 'Something went wrong. <:nyaSad:1250106743514599435>',
-          ephemeral: true,
+          flags: MessageFlags.Ephemeral,
         });
       }
     }
@@ -93,7 +97,7 @@ const execute = async (interaction) => {
       console.error(error);
       return interaction.followUp({
         content: 'Something went wrong... <:nyaSad:1250106743514599435>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     }
   }

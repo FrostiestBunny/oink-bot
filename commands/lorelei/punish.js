@@ -7,6 +7,7 @@ const {
   ActionRowBuilder,
   ComponentType,
   EmbedBuilder,
+  MessageFlags,
 } = require('discord.js');
 const { chooseWithProbabilities } = require('../../randomUtil.js');
 
@@ -234,7 +235,7 @@ const execute = async (interaction) => {
   const timeout_duration =
     (interaction.options.getInteger('duration') ?? 60) * 1000;
   if (interaction.options.getSubcommand() === 'many') {
-    await interaction.deferReply({ ephemeral: false });
+    await interaction.deferReply();
     const targets = [];
 
     for (let i = 1; i < 6; i++) {
@@ -312,7 +313,7 @@ const execute = async (interaction) => {
         });
       });
   } else if (interaction.options.getSubcommand() === 'one') {
-    await interaction.deferReply({ ephemeral: true });
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     const target = interaction.options.getMember('target');
 
     //check if can timeout user
@@ -367,7 +368,7 @@ const execute = async (interaction) => {
     //reply message when command starts
     await interaction.editReply("It's done, boss.");
   } else if (interaction.options.getSubcommand() == 'extreme') {
-    await interaction.deferReply({ ephemeral: true });
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     const target = interaction.options.getMember('target');
     const timeInSeconds = interaction.options.getInteger('time') ?? 150;
     await extremePunish(

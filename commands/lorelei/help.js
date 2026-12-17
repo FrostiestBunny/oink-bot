@@ -1,5 +1,9 @@
 //help command to explain other OinkBot commands - This should be updated with each new command
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  EmbedBuilder,
+  MessageFlags,
+} = require('discord.js');
 
 const data = new SlashCommandBuilder()
   .setName('help')
@@ -51,7 +55,7 @@ const execute = async (interaction) => {
       }
     );
 
-  await interaction.reply({ embeds: [embed], ephemeral: true });
+  await interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
 };
 
 module.exports = { data, execute };

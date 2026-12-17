@@ -1,5 +1,9 @@
 //suggestion command
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  EmbedBuilder,
+  MessageFlags,
+} = require('discord.js');
 
 //name of slash command & description
 const data = new SlashCommandBuilder()
@@ -65,14 +69,14 @@ const execute = async (interaction) => {
     await interaction.reply({
       content:
         'Your suggestion has been sent successfully! <:nyaSalute:1251618350736478270>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   } catch (error) {
     console.error(error);
     await interaction.reply({
       content:
         'Something went wrong while sending your suggestion... <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   }
 };

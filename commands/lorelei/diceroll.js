@@ -1,5 +1,9 @@
 //diceroll command
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  EmbedBuilder,
+  MessageFlags,
+} = require('discord.js');
 const numberToWords = require('number-to-words');
 
 //name of slash command & description
@@ -47,7 +51,7 @@ const execute = async (interaction) => {
       await interaction.reply({
         content:
           'Please enter a valid number of sides between 3 and 100! <:nyaAngry:1251302942456414218>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
       return;
     }
@@ -57,7 +61,7 @@ const execute = async (interaction) => {
       await interaction.reply({
         content:
           'Please enter a valid number of dice between 1 and 100! <:nyaAngry:1251302942456414218>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
       return;
     }
@@ -67,7 +71,7 @@ const execute = async (interaction) => {
       await interaction.reply({
         content:
           'Please enter a modifier between -50 and +50! <:nyaAngry:1251302942456414218>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
       return;
     }
@@ -155,7 +159,7 @@ const execute = async (interaction) => {
     await interaction.reply({
       content:
         'Something went wrong while rolling the dice... <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   }
 };

@@ -5,6 +5,7 @@ const {
   ButtonBuilder,
   ButtonStyle,
   ActionRowBuilder,
+  MessageFlags,
 } = require('discord.js');
 
 //name of slash command & description
@@ -158,7 +159,7 @@ const execute = async (interaction) => {
         return interaction.followUp({
           content:
             'You ran out of time to play! <:nyaAngry:1251302942456414218>',
-          ephemeral: true,
+          flags: MessageFlags.Ephemeral,
         }); // exit command here
       }
       //hit

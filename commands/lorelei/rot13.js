@@ -1,5 +1,5 @@
 //cipher (ROT13) command
-const { SlashCommandBuilder } = require('discord.js');
+const { SlashCommandBuilder, MessageFlags } = require('discord.js');
 
 //name of slash command & description
 const data = new SlashCommandBuilder()
@@ -33,14 +33,14 @@ const execute = async (interaction) => {
     //give result
     await interaction.reply({
       content: `🔒 **ROT13 Result:**\n${result}`,
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   } catch (error) {
     console.error(error);
     await interaction.reply({
       content:
         'Something went wrong while processing the message... <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   }
 };

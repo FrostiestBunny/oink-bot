@@ -1,6 +1,6 @@
 //oinks command, used to check oinks from Lorelei's twitch
 require('dotenv').config();
-const { SlashCommandBuilder } = require('discord.js');
+const { SlashCommandBuilder, MessageFlags } = require('discord.js');
 const twitchManager = require('../../twitchManager');
 
 const CHANNEL_ID = process.env.CHANNEL_ID;
@@ -38,7 +38,7 @@ const execute = async (interaction) => {
       await interaction.followUp({
         content:
           'No such user <:nyaSad:1250106743514599435>\nCheck if you entered your Twitch name correctly!',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     } else {
       const [oinks, rank] = [response.points, response.rank];
@@ -49,7 +49,7 @@ const execute = async (interaction) => {
   } catch (err) {
     await interaction.followUp({
       content: 'Something went wrong, whoops. <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
     console.error(err);
   }

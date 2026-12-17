@@ -1,5 +1,9 @@
 //magic8ball command
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  EmbedBuilder,
+  MessageFlags,
+} = require('discord.js');
 
 //name of slash command & description
 const data = new SlashCommandBuilder()
@@ -92,7 +96,7 @@ const execute = async (interaction) => {
     await interaction.reply({
       content:
         'Something went wrong while consulting the Magic 8-Ball... <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   }
 };

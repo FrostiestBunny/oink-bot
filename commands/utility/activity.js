@@ -1,4 +1,8 @@
-const { SlashCommandBuilder, ActivityType } = require('discord.js');
+const {
+  SlashCommandBuilder,
+  ActivityType,
+  MessageFlags,
+} = require('discord.js');
 
 const data = new SlashCommandBuilder()
   .setName('activity')
@@ -25,10 +29,13 @@ const data = new SlashCommandBuilder()
 
 const execute = async (interaction) => {
   if (interaction.user.id != '178887072864665600') {
-    await interaction.reply({ content: "You're not my dad!", ephemeral: true });
+    await interaction.reply({
+      content: "You're not my dad!",
+      flags: MessageFlags.Ephemeral,
+    });
   }
 
-  await interaction.deferReply({ ephemeral: true });
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
   let activity_type = interaction.options.getString('type');
   if (activity_type === 'playing') activity_type = ActivityType.Playing;
@@ -44,7 +51,7 @@ const execute = async (interaction) => {
 
   await interaction.editReply({
     content: 'Activity updated successfully',
-    ephemeral: true,
+    flags: MessageFlags.Ephemeral,
   });
 };
 

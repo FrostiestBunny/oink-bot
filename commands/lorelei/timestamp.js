@@ -1,5 +1,5 @@
 //timestamp command
-const { SlashCommandBuilder } = require('discord.js');
+const { SlashCommandBuilder, MessageFlags } = require('discord.js');
 const moment = require('moment-timezone');
 
 //name of slash command & description
@@ -157,19 +157,19 @@ const execute = async (interaction) => {
     if (!moment.tz.zone(timezone)) {
       return interaction.reply({
         content: 'Invalid timezone! <:nyaAngry:1251302942456414218>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     } else if (!moment(date, 'YYYY-MM-DD', true).isValid()) {
       return interaction.reply({
         content:
           'Invalid date format. Please use YYYY-MM-DD for date! <:nyaAngry:1251302942456414218>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     } else if (!moment(time, 'HH:mm', true).isValid()) {
       return interaction.reply({
         content:
           'Invalid time format. Please use HH:mm for time! <:nyaAngry:1251302942456414218>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     }
 
@@ -198,7 +198,7 @@ const execute = async (interaction) => {
       //send ephemeral message first, this is to protect the users country/timezone
       await interaction.reply({
         content: `You can copy & paste this: \`<t:${timestamp}:${format}>\`\nThis message is invisible to protect you!`,
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
       //follow-up message that shows the timestamp publicly
       await interaction.followUp(publicMessage);
@@ -208,7 +208,7 @@ const execute = async (interaction) => {
     await interaction.reply({
       content:
         'Something went wrong while converting the time... <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   }
 };

@@ -2,6 +2,7 @@
 const {
   ContextMenuCommandBuilder,
   ApplicationCommandType,
+  MessageFlags,
 } = require('discord.js');
 
 //name of slash command & description
@@ -32,13 +33,13 @@ const execute = async (interaction) => {
     if (error.name === 'SequelizeUniqueConstraintError') {
       return interaction.followUp({
         content: 'That promise already exists. <:nyaNerd:1251606395523039303>',
-        ephemeral: true,
+        flags: MessageFlags.Ephemeral,
       });
     }
 
     return interaction.followUp({
       content: 'Something went wrong, whoops. <:nyaSad:1250106743514599435>',
-      ephemeral: true,
+      flags: MessageFlags.Ephemeral,
     });
   }
 };
