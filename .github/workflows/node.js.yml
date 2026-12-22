@@ -2,28 +2,32 @@ name: Node.js Dry Run Test
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ['main']
   pull_request:
-    branches: [ "main" ]
+    branches: ['main']
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Use Node.js 26.x
-      uses: actions/setup-node@v4
-      with:
-        node-version: '26.x'
-        cache: 'npm'
-    - run: npm ci
-    - run: npm run build --if-present
+      - uses: actions/checkout@v4
+      - name: Use Node.js 26.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: '26.x'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build --if-present
 
-    - name: Check syntax and dry-run startup
-      run: |
-        node --check index.js
-        node index.js --dry-run
-      env:
-        TOKEN: 'not real token btw'
-        DB_PASS: 'something fake for testing'
+      - name: Check syntax and dry-run startup
+        run: |
+          node --check index.js
+          node index.js --dry-run
+        env:
+          TOKEN: 'not real token btw'
+          DB_PASS: 'something fake for testing'
