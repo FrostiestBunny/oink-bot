@@ -1,4 +1,4 @@
-const { createCanvas, loadImage } = require('canvas');
+const { createCanvas, loadImage } = require('@napi-rs/canvas');
 const path = require('node:path');
 const {
   SlashCommandBuilder,
@@ -80,7 +80,7 @@ const execute = async (interaction) => {
     });
 
     // create PNG buffer
-    const buffer = canvas.toBuffer('image/png');
+    const buffer = await canvas.encode('png');
     const attachment = new AttachmentBuilder(buffer, { name: 'truth.png' });
 
     return interaction.followUp({
