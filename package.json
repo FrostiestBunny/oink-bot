@@ -6,7 +6,7 @@
   "scripts": {
     "deploy": "node deploy-commands.js",
     "start": "node index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest"
   },
   "author": "frost_bunny",
   "license": "ISC",
@@ -25,6 +25,10 @@
   "allowScripts": {
     "sqlite3@6.0.1": true,
     "canvas@3.2.5": true
+  },
+  "devDependencies": {
+    "discordjs-test-kit": "^0.7.1",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "tar": "^8.0.2"
