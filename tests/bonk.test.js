@@ -1,16 +1,10 @@
 import { expect, it } from 'vitest';
-import { createDiscord } from 'discordjs-test-kit';
-import { createBot, loadCommandsJSON } from '../bot.js';
+import { startBot } from './testUtils';
 
 it('sends a gif', async () => {
-  const discord = await createDiscord();
-  const server = discord.guild('My Server');
-  const generalChannel = discord.textChannel(server, 'general');
+  const { discord, server, generalChannel } = await startBot();
   const bonker = discord.member(server, 'Bonker');
   const bonked = discord.member(server, 'Bonked');
-  const client = createBot(discord.clientOptions);
-  const commands = loadCommandsJSON();
-  await discord.start(client, { commands });
 
   const reply = await bonker.runCommand(generalChannel, 'bonk', {
     target: bonked,
