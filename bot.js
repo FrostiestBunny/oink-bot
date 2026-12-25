@@ -12,7 +12,12 @@ const {
 const DEBUG = process.env.DEBUG === 'true' ? true : false;
 const DB_PASS = process.env.DB_PASS;
 
+let loadedCommands = null;
 const loadCommands = () => {
+  if (loadedCommands !== null) {
+    return loadedCommands;
+  }
+
   const commands = new Collection();
   const foldersPath = path.join(__dirname, 'commands');
   const commandFolders = fs.readdirSync(foldersPath);
@@ -35,22 +40,30 @@ const loadCommands = () => {
     }
   }
 
-  return commands;
+  loadedCommands = commands;
+  return loadedCommands;
 };
 
+let loadedCommandsJSON = null;
 const loadCommandsJSON = () => {
+  if (loadedCommandsJSON !== null) {
+    return loadedCommandsJSON;
+  }
+
+  if (globalThis.__CACHED_COMMANDS_JSON__ !== undefined) {
+    loadedCommandsJSON = globalThis.__CACHED_COMMANDS_JSON__;
+    return loadedCommandsJSON;
+  }
+
   const commands = [];
-  // Grab all the command folders from the commands directory you created earlier
   const foldersPath = path.join(__dirname, 'commands');
   const commandFolders = fs.readdirSync(foldersPath);
 
   for (const folder of commandFolders) {
-    // Grab all the command files from the commands directory you created earlier
     const commandsPath = path.join(foldersPath, folder);
     const commandFiles = fs
       .readdirSync(commandsPath)
       .filter((file) => file.endsWith('.js'));
-    // Grab the SlashCommandBuilder#toJSON() output of each command's data for deployment
     for (const file of commandFiles) {
       const filePath = path.join(commandsPath, file);
       const command = require(filePath);
@@ -64,7 +77,8 @@ const loadCommandsJSON = () => {
     }
   }
 
-  return commands;
+  loadedCommandsJSON = commands;
+  return loadedCommandsJSON;
 };
 
 const loadEvents = (client) => {
