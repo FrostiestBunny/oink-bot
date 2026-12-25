@@ -31,3 +31,9 @@ jobs:
         env:
           TOKEN: 'not real token btw'
           DB_PASS: 'something fake for testing'
+
+      - name: Run tests
+        run: npm test
+        env:
+          TOKEN: 'not real token btw'
+          DB_PASS: 'something fake for testing'
