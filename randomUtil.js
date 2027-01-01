@@ -4,6 +4,10 @@ const getRandomInt = (min, max) => {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 };
 
+const getRandomIndex = (array) => {
+  return Math.floor(Math.random() * array.length);
+};
+
 const chooseWithProbabilities = (array, intervals) => {
   const r = getRandomInt(1, 100);
 
@@ -14,7 +18,19 @@ const chooseWithProbabilities = (array, intervals) => {
   }
 };
 
-module.exports = { chooseWithProbabilities };
+const chooseRandomItemsFromArray = (array, n) => {
+  // chooses random n items from array without duplicates
+  const items = [];
+  const arrayCopy = [...array];
+  for (let i = 0; i < n; i++) {
+    const index = getRandomIndex(arrayCopy);
+    items.push(arrayCopy[index]);
+    arrayCopy.splice(index, 1);
+  }
+  return items;
+};
+
+module.exports = { chooseWithProbabilities, chooseRandomItemsFromArray };
 
 // let test = ['gomenasorry', 'gomenyasorry', 'sowwy'];
 

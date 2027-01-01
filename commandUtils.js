@@ -69,4 +69,16 @@ const renderGif = async (inputPath, drawCallback, options = {}) => {
   return encoder.out.getData();
 };
 
-module.exports = { renderGif };
+const loadTarotDeck = async () => {
+  // uses the open source repo https://github.com/metabismuth/tarot-json
+  const CDN_BASE = 'https://cdn.jsdelivr.net/gh/metabismuth/tarot-json@master';
+  const res = await fetch(`${CDN_BASE}/tarot-images.json`);
+  const data = await res.json();
+
+  return data.cards.map((card) => ({
+    ...card,
+    imageUrl: `${CDN_BASE}/cards/${card.img}`,
+  }));
+};
+
+module.exports = { renderGif, loadTarotDeck };
