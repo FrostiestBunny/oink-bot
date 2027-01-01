@@ -26,7 +26,7 @@ const execute = async (interaction) => {
     const container = new ContainerBuilder()
       .setAccentColor(0x0099ff)
       .addTextDisplayComponents((textDisplay) =>
-        textDisplay.setContent(question)
+        textDisplay.setContent(`# *${question}*`)
       )
       .addMediaGalleryComponents((mediaGallery) =>
         mediaGallery.addItems(
@@ -49,7 +49,7 @@ const execute = async (interaction) => {
       )
       .addTextDisplayComponents((textDisplay) =>
         textDisplay.setContent(
-          `You drew ${chosenCards[0].name}, ${chosenCards[1].name}, and ${chosenCards[2].name}`
+          `You drew ||**${chosenCards[0].name}**||, ||**${chosenCards[1].name}**||, and ||**${chosenCards[2].name}**||`
         )
       );
 

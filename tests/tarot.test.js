@@ -12,7 +12,7 @@ it('replies with 3 tarot images', async () => {
   for (const component of reply.components) {
     // top container
     const firstTextField = component.components[0];
-    expect(firstTextField.content).toBe('Test question?');
+    expect(firstTextField.content).toBe('# *Test question?*');
     expect(firstTextField.type).toBe(10);
 
     const mediaGallery = component.components[1];
