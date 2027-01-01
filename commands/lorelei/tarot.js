@@ -20,7 +20,10 @@ const execute = async (interaction) => {
   try {
     const question = interaction.options.getString('question');
 
-    const tarotDeck = await loadTarotDeck();
+    if (interaction.client.tarotDeck === undefined) {
+      interaction.client.tarotDeck = await loadTarotDeck();
+    }
+    const tarotDeck = interaction.client.tarotDeck;
     const chosenCards = chooseRandomItemsFromArray(tarotDeck, 3);
 
     const container = new ContainerBuilder()
